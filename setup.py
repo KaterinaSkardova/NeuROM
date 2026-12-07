@@ -1,8 +1,29 @@
 import os
+import re
 import setuptools
 import subprocess
 
-version = subprocess.check_output(['git', 'describe','--tag', '--abbrev=0']).decode('ascii').strip()
+# Version used when git is not available (e.g. installing from the Zenodo zip).
+# Keep this equal to the release tag (without the leading "v").
+FALLBACK_VERSION = "4.1.0"
+
+
+def get_version():
+    try:
+        tag = subprocess.check_output(
+            ['git', 'describe', '--tag', '--abbrev=0'],
+            stderr=subprocess.DEVNULL,
+        ).decode('ascii').strip()
+        tag = tag.lstrip('v')
+        # Use the git tag only if it is a valid Python version number (e.g. 4.1.0)
+        if re.fullmatch(r'\d+(\.\d+)*((a|b|rc)\d+)?(\.post\d+)?', tag):
+            return tag
+    except Exception:
+        pass
+    return FALLBACK_VERSION
+
+
+version = get_version()
 
 setuptools.setup(
     name="NeuROM-Py",
@@ -19,7 +40,7 @@ setuptools.setup(
     packages=['neurom', 'neurom.src', 'neurom.Post'],                            # Automatically finds neurom and its subpackages
     entry_points={
         'console_scripts': [
-            'neurom = neurom:main',  
+            'neurom = neurom:main',
         ],
     },
     license="GPLv3",

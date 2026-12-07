@@ -1,4 +1,10 @@
 cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "NeuROM: version for 'Parametric micro-poro-mechanical surrogates for multiscale lung modelling'"
+version: v4.1.0
+license: GPL-3.0
+url: https://github.com/KaterinaSkardova/NeuROM
+repository-code: https://github.com/KaterinaSkardova/NeuROM
 authors:
   - family-names: Daby-Seesaram
     given-names: Alexandre
@@ -9,6 +15,15 @@ authors:
   - family-names: Genet
     given-names: Martin
     orcid: 0000-0003-2204-201X
-title: "NeuROM"
-url: https://github.com/AlexandreDabySeesaram/NeuROM
-doi: 10.5281/zenodo.13772740 
+references:
+  - type: software
+    title: "NeuROM"
+    url: https://github.com/AlexandreDabySeesaram/NeuROM
+    doi: 10.5281/zenodo.13772740
+    authors:
+      - family-names: Daby-Seesaram
+        given-names: Alexandre
+      - family-names: Škardová
+        given-names: Kateřina
+      - family-names: Genet
+        given-names: Martin
