@@ -1,7 +1,10 @@
 
 import matplotlib.pyplot as plt
 plt.rcParams['svg.fonttype'] = 'none'
-from IPython.display import set_matplotlib_formats
+try:
+    from matplotlib_inline.backend_inline import set_matplotlib_formats
+except ImportError:
+    from IPython.display import set_matplotlib_formats
 set_matplotlib_formats('svg')
 plt.rcParams.update({
     "text.usetex": True,
